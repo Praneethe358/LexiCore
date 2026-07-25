@@ -1,7 +1,7 @@
-import fitz  # PyMuPDF
+import fitz  # type: ignore # PyMuPDF
 from typing import List, Dict, Any
-from sentence_transformers import SentenceTransformer
-import numpy as np
+from sentence_transformers import SentenceTransformer  # type: ignore
+import numpy as np  # type: ignore
 
 class SemanticChunker:
     def __init__(self, model_name: str = "BAAI/bge-base-en-v1.5", similarity_threshold: float = 0.75):

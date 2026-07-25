@@ -1,7 +1,7 @@
 from typing import List, Dict, Any
-import numpy as np
-from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder
+import numpy as np  # type: ignore
+from rank_bm25 import BM25Okapi  # type: ignore
+from sentence_transformers import CrossEncoder  # type: ignore
 from app.services.vector_db import vector_db
 from app.pipeline.chunker import chunker
 
