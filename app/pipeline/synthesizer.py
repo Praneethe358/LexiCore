@@ -1,15 +1,20 @@
-import os
 from typing import List, Dict, Any, AsyncGenerator
 from openai import AsyncOpenAI  # type: ignore
 from app.core.config import settings
 
 class RAGSynthesizer:
     def __init__(self):
-        # Initializes Async OpenAI Client
-        self.client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
+        # OpenRouter uses the standard OpenAI client with a custom base_url
+        self.client = AsyncOpenAI(
+            api_key=settings.OPENROUTER_API_KEY,
+            base_url=settings.OPENROUTER_BASE_URL,
+            default_headers={
+                "HTTP-Referer": "http://localhost:8000",
+                "X-Title": settings.PROJECT_NAME
+            }
+        )
 
     def _build_system_prompt(self, contexts: List[Dict[str, Any]]) -> str:
-        """Formats passages into a grounded context prompt."""
         formatted_context = ""
         for idx, doc in enumerate(contexts):
             formatted_context += (
@@ -19,29 +24,26 @@ class RAGSynthesizer:
                 f"Content: {doc.get('text')}\n"
             )
 
-        system_prompt = (
+        return (
             "You are LexiCore, an enterprise knowledge assistant.\n"
             "Answer the user's question accurately using ONLY the context provided below.\n"
             "If the answer cannot be determined from the context, state clearly that you do not know.\n"
             "Always reference source citations in your explanation (e.g., [Source: sample.pdf, Page 2]).\n\n"
             f"PROVIDED CONTEXT:\n{formatted_context}"
         )
-        return system_prompt
 
     async def generate_stream_response(
         self, query: str, contexts: List[Dict[str, Any]]
     ) -> AsyncGenerator[str, None]:
-        """Streams LLM tokens while preserving citations."""
         system_prompt = self._build_system_prompt(contexts)
 
-        # Call OpenAI Chat Completions with streaming
         response_stream = await self.client.chat.completions.create(
-            model="gpt-3.5-turbo",  # or gpt-4o/gpt-4o-mini
+            model=settings.DEFAULT_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": query}
             ],
-            temperature=0.1,  # Low temperature to minimize hallucination
+            temperature=0.1,
             stream=True
         )
 
