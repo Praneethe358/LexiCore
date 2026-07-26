@@ -2,7 +2,7 @@ import json
 import asyncio
 from datasets import Dataset  # type: ignore
 from ragas import evaluate  # type: ignore
-from ragas.metrics import faithfulness, answer_relevance, context_recall  # type: ignore
+from ragas.metrics import faithfulness, answer_relevancy, context_recall  # type: ignore
 from langchain_community.chat_models import ChatOpenAI  # type: ignore
 from langchain_community.embeddings import HuggingFaceEmbeddings  # type: ignore
 from app.pipeline.retriever import retriever
@@ -61,7 +61,7 @@ async def run_benchmark():
     print("📊 Calculating RAGAS Quality Benchmarks...")
     results = evaluate(
         dataset=dataset,
-        metrics=[faithfulness, answer_relevance, context_recall],
+        metrics=[faithfulness, answer_relevancy, context_recall],
         llm=evaluator_llm,
         embeddings=evaluator_embeddings
     )
