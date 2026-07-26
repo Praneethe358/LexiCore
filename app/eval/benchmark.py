@@ -63,7 +63,8 @@ async def run_benchmark():
         dataset=dataset,
         metrics=[faithfulness, answer_relevancy, context_recall],
         llm=evaluator_llm,
-        embeddings=evaluator_embeddings
+        embeddings=evaluator_embeddings,
+        raise_exceptions=False
     )
 
     print("\n================ RAGAS BENCHMARK RESULTS ================")
