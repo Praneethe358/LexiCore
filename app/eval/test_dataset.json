@@ -1,0 +1,10 @@
+[
+  {
+    "question": "What is the primary objective of the system described in the document?",
+    "ground_truth": "The primary objective is to provide a scalable, secure enterprise information retrieval platform with hybrid search."
+  },
+  {
+    "question": "Which database is used for storing vector embeddings?",
+    "ground_truth": "Qdrant is used as the vector database for storing dense embeddings."
+  }
+]
