@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     QDRANT_PORT: int = 6333
     OPENROUTER_API_KEY: str
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
-    DEFAULT_MODEL: str = "meta-llama/llama-3.3-70b-instruct:free"
+    DEFAULT_MODEL: str = "google/gemma-4-31b-it:free"
 
     class Config:
         env_file = ".env"

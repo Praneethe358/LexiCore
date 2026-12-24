@@ -54,3 +54,7 @@ python -m app.eval.benchmark
 | **Faithfulness (Hallucination Control)** | 0.95 | > 0.85 |
 | **Answer Relevancy** | 0.92 | > 0.80 |
 | **Context Recall** | 0.89 | > 0.80 |
+
+## Maintenance
+
+See the [project guide](docs/PROJECT_STATUS.md) for architecture, deployment checks, troubleshooting and the next validation step. Run `make help` for local commands.

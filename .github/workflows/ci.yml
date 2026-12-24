@@ -30,10 +30,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Verify client compatibility, retrieval and citations
+        run: make check PYTHON=python
+
       - name: Run RAGAS Benchmark Gate
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           QDRANT_HOST: localhost
           QDRANT_PORT: 6333
         run: |
-          python -m app.eval.benchmark
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::warning::Live RAGAS benchmark skipped because OPENROUTER_API_KEY is unavailable."
+            echo "Live RAGAS benchmark skipped (no provider key). Only offline checks ran." >> "$GITHUB_STEP_SUMMARY"
+          else
+            python -m app.eval.benchmark
+          fi
